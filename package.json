@@ -1,0 +1,7 @@
+{
+  "name": "lab-intake",
+  "private": true,
+  "type": "module",
+  "description": "Photo-based lab inventory intake into a Notion database",
+  "engines": { "node": ">=20" }
+}
