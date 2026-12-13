@@ -260,7 +260,8 @@ function notes() {
   return [store.tag, val("lot") && `Lot: ${val("lot")}`, val("expiry") && `Exp: ${val("expiry")}`, val("gtin") && `GTIN: ${val("gtin")}`].filter(Boolean).join(" · ");
 }
 function refresh() {
-  $("#notesOut").textContent = notes() || "—";
+  if (!item.dirty.has("notes")) $("#fNotes").value = notes();
+  $("#notesReset").hidden = !item.dirty.has("notes");
   const a = $("#openUrl"), u = val("url");
   if (/^https:\/\//.test(u)) { a.href = u; a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
   const extra = [val("lot") && "lot", val("expiry") && "expiry", val("gtin") && "GTIN"].filter(Boolean);
@@ -274,6 +275,8 @@ function refresh() {
 const units = () => Math.max(1, Math.min(50, parseInt($("#fUnits").value, 10) || 1));
 const saveLabel = () => units() > 1 ? `Save ${units()} units` : "Save";
 $("#fUnits").addEventListener("input", refresh);
+$("#fNotes").addEventListener("input", () => { item.dirty.add("notes"); $("#notesReset").hidden = false; });
+$("#notesReset").onclick = () => { item.dirty.delete("notes"); refresh(); };
 $("#uMinus").onclick = () => { $("#fUnits").value = Math.max(1, units() - 1); refresh(); };
 $("#uPlus").onclick = () => { $("#fUnits").value = Math.min(50, units() + 1); refresh(); };
 
@@ -289,7 +292,7 @@ $("#clearBtn").onclick = resetItem;
 
 /* ---------- save ---------- */
 $("#saveBtn").onclick = async () => {
-  const fields = { name: val("name"), cat: val("cat"), vendor: val("vendor"), category: val("category"), chem: val("chem"), url: val("url"), notes: notes() };
+  const fields = { name: val("name"), cat: val("cat"), vendor: val("vendor"), category: val("category"), chem: val("chem"), url: val("url"), notes: $("#fNotes").value.trim() };
   if (!fields.name) { msg("#saveMsg", "Add the item name first.", true); $("#fName").focus(); return; }
   if (!fields.cat && !item.confirmNoCat) { item.confirmNoCat = true; $("#saveBtn").textContent = "Save without Cat #?"; msg("#saveMsg", "No catalogue number. Tap again to save anyway."); return; }
   const n = units(), photos = item.photos.map(p => p.b64);

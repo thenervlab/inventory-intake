@@ -143,3 +143,35 @@ main {
 .step button {
   width: 42px
 }
+
+
+textarea {
+  font: 16px Figtree, system-ui, sans-serif;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  resize: vertical;
+  line-height: 1.4
+}
+
+.notes-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px
+}
+
+.linkbtn {
+  min-height: 28px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--tealInk);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline
+}

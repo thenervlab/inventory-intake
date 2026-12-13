@@ -19,7 +19,7 @@
 <main>
 
 <header class="top">
-  <h1>NERVLAB Inventory Intake</h1>
+  <h1>Inventory Intake</h1>
   <button id="who" class="ghost small" hidden></button>
 </header>
 
@@ -93,7 +93,9 @@
     <label for="fGtin">GTIN</label><input id="fGtin" inputmode="numeric" autocomplete="off">
   </details>
 
-  <div class="notes"><span class="k">Notes</span> <span id="notesOut"></span></div>
+  <label for="fNotes" class="notes-label">Notes <button type="button" id="notesReset" class="linkbtn" hidden>Rebuild from
+      fields</button></label>
+  <textarea id="fNotes" rows="2" spellcheck="false"></textarea>
   <div class="flags" id="flags"></div>
 
   <div class="actions">
