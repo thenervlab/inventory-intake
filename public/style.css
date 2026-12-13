@@ -87,12 +87,19 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .match a{color:var(--tealInk);margin-left:4px}
 
 /* Branding */
+html {
+  background: #2b2f36
+}
+
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * env(safe-area-inset-bottom) - 80px);
   z-index: -1;
-  background: #333 url("brand/background.png") center / cover no-repeat
+  background: #333 url("brand/background.png") center top / cover no-repeat
 }
 
 body {
