@@ -92,7 +92,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #333 url("brand/hex-bg.jpg") center / cover no-repeat
+  background: #333 url("brand/background.jpg") center / cover no-repeat
 }
 
 body {
