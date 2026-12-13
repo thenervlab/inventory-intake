@@ -92,22 +92,54 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--bg) url("brand/background.png") center / cover no-repeat;
+  background: #333 url("brand/hex-bg.jpg") center / cover no-repeat
 }
 
 body {
   background: transparent
 }
 
-.card {
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+main {
+  width: calc(100% - 20px);
+  max-width: 640px;
+  margin: calc(10px + env(safe-area-inset-top)) auto 24px;
+  padding: 12px 14px 20px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .45)
+}
+
+.top h1 {
+  font-size: clamp(22px, 6.4vw, 30px)
+}
+
+.batch {
+  background: var(--card)
 }
 
 .logo {
   display: block;
-  margin: 0 auto 16px;
-  width: min(220px, 70%);
+  margin: 4px auto 16px;
+  width: min(200px, 60%);
   height: auto
+}
+
+#login h2 {
+  text-align: center
+}
+
+#who {
+  flex: none;
+  white-space: nowrap
+}
+
+.step input {
+  padding: 8px 2px
+}
+
+.step button {
+  width: 42px
 }

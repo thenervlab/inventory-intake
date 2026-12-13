@@ -35,7 +35,7 @@ async function boot() {
     show("#start", true); msg("#startMsg", e.message, true); return;
   }
   show("#login", false);
-  $("#who").hidden = false; $("#who").textContent = store.name + " · sign out";
+  $("#who").textContent = "Sign out"; $("#who").title = "Signed in as " + store.name;
   setupOptions();
   if (store.loc && cfg.locations.some(l => l.id === store.loc.id)) startItem(); else openStart();
   renderLog();
