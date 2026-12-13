@@ -85,3 +85,29 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 
 [hidden]{display:none!important}
 .match a{color:var(--tealInk);margin-left:4px}
+
+/* Branding */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg) url("brand/hex-bg.png") center / cover no-repeat;
+}
+
+body {
+  background: transparent
+}
+
+.card {
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 16px;
+  width: min(220px, 70%);
+  height: auto
+}
