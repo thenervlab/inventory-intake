@@ -1,4 +1,4 @@
-# Lab intake
+# NERVLAB Inventory Intake App
 
 Phone-first app for adding stock to the NERVLAB Notion ordering database. Photograph a product label (as many photos as needed), check the details, save one row per unit. Photos are attached to the Notion page.
 
@@ -9,10 +9,10 @@ Phone-first app for adding stock to the NERVLAB Notion ordering database. Photog
 
 ## 1. Notion integration (about 5 minutes)
 
-1. Go to https://www.notion.so/profile/integrations, choose **New integration** and select the NERVLAB workspace. Type: **Internal**. Name: `Lab intake`.
+1. Go to https://www.notion.so/profile/integrations, choose **New integration** and select the NERVLAB workspace. Type: **Internal**. Name: `NERVLAB Inventory Intake`.
 2. Under **Capabilities**, tick *Read content*, *Insert content* and *Update content*. Leave the user information options off.
 3. Copy the **Internal Integration Secret**. This is `NOTION_TOKEN`.
-4. Open the **Ordering** database as a full page, then **••• → Connections → Lab intake**.
+4. Open the **Ordering** database as a full page, then **••• → Connections → NERVLAB Inventory Intake**.
 5. Do the same for the **Locations** database (the one the `Location` property links to). The app uses it to list locations.
 6. Copy the Ordering database ID. It's the 32-character string in the URL, before `?v=`. This is `NOTION_DATABASE_ID`.
 
